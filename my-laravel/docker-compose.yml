@@ -1,0 +1,47 @@
+services:
+  web:
+    image: nginx:alpine
+    ports:
+      - "${CODYSSEY_PORT:-8080}:80"
+    volumes:
+      - ./laravel/public:/var/www/html/laravel/public:ro
+      - ./nginx.conf:/etc/nginx/conf.d/default.conf:ro
+    depends_on:
+      - app
+
+  app:
+    build: .
+    command: >-
+      sh -ec "mkdir -p storage/framework/views storage/framework/cache/data
+      storage/framework/sessions storage/logs bootstrap/cache
+      && chown -R www-data:www-data storage bootstrap/cache
+      && if [ ! -f .env ]; then cp .env.example .env; fi
+      && php artisan config:clear
+      && if ! grep -qE '^APP_KEY=.+$' .env; then php artisan key:generate --force; fi
+      && exec php-fpm"
+    volumes:
+      - ./laravel:/var/www/html/laravel
+      - laravel_vendor:/var/www/html/laravel/vendor
+      - laravel_storage:/var/www/html/laravel/storage
+      - laravel_bootstrap_cache:/var/www/html/laravel/bootstrap/cache
+
+  db:
+    image: mysql:8.0
+    ports:
+      - "127.0.0.1:3306:3306"
+    environment:
+      MYSQL_DATABASE: codyssey
+      MYSQL_USER: dev
+      MYSQL_PASSWORD: secret
+      MYSQL_ROOT_PASSWORD: rootsecret
+    volumes:
+      - mysql_data:/var/lib/mysql
+
+  redis:
+    image: redis:7-alpine
+
+volumes:
+  laravel_vendor:
+  laravel_storage:
+  laravel_bootstrap_cache:
+  mysql_data:

@@ -1,0 +1,6 @@
+laravel/vendor
+laravel/storage
+laravel/bootstrap/cache
+laravel/node_modules
+laravel/.env
+*.zip
