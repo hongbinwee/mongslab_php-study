@@ -1,0 +1,2 @@
+# 기존 프로젝트 루트 .gitignore 맨 아래에 추가
+/deploy/runtime/

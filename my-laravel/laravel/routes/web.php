@@ -18,3 +18,4 @@ Route::get('/boards', [BoardController::class, 'index']);
 Route::view('/api-lab', 'api_lab');
 
 require __DIR__.'/lesson11.php';
+require __DIR__.'/lesson12.php';
