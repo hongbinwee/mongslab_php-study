@@ -16,3 +16,5 @@ Route::delete('/memos/{id}', [MemoController::class, 'destroy']);
 
 Route::get('/boards', [BoardController::class, 'index']);
 Route::view('/api-lab', 'api_lab');
+
+require __DIR__.'/lesson11.php';
